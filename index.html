@@ -10,6 +10,7 @@
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <title>Familia ya Mzee Idd | Tovuti Rasmi ya Familia</title>
     <link rel="stylesheet" type="text/css" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
         /* Small fix for layout */
         .page-content { display: none; }
@@ -21,28 +22,28 @@
 
 <!-- NAVIGATION BAR - MENU HORIZONTAL -->
 <div class="navbar">
-    <div class="logo">IDD FAMILY</div>
+    <div class="logo"><i class="fas fa-users"></i> IDD FAMILY</div>
     <ul class="nav-links">
-        <li><a href="#" onclick="onyeshaPage('home'); return false;">Nyumbani</a></li>
-        <li><a href="#" onclick="onyeshaPage('profiles'); return false;">Wasifu</a></li>
-        <li><a href="#" onclick="onyeshaPage('tree'); return false;">Mti wa Familia</a></li>
-        <li><a href="#" onclick="onyeshaPage('gallery'); return false;">Matukio</a></li>
-        <li><a href="#" onclick="onyeshaPage('guestbook'); return false;">Wageni</a></li>
-        <li><a href="#" onclick="onyeshaPage('contact'); return false;">Mawasiliano</a></li>
-        <li><a href="#" onclick="onyeshaPage('calendar'); return false;">Kalenda</a></li>
-        <li><a href="#" onclick="onyeshaPage('announcements'); return false;">Matangazo</a></li>
-        <li><a href="#" onclick="onyeshaPage('budget'); return false;">Fedha</a></li>
-        <li><a href="#" onclick="onyeshaPage('recipes'); return false;">Mapishi</a></li>
-        <li><a href="#" onclick="onyeshaPage('polls'); return false;">Kura</a></li>
-        <li><a href="#" onclick="onyeshaPage('memories'); return false;">Kumbukumbu</a></li>
+        <li><a href="#" onclick="onyeshaPage('home'); return false;" title="Nyumbani"><i class="fas fa-home"></i> Nyumbani</a></li>
+        <li><a href="#" onclick="onyeshaPage('profiles'); return false;" title="Wasifu"><i class="fas fa-user"></i> Wasifu</a></li>
+        <li><a href="#" onclick="onyeshaPage('tree'); return false;" title="Mti wa Familia"><i class="fas fa-tree"></i> Mti</a></li>
+        <li><a href="#" onclick="onyeshaPage('gallery'); return false;" title="Picha"><i class="fas fa-images"></i> Picha</a></li>
+        <li><a href="#" onclick="onyeshaPage('guestbook'); return false;" title="Wageni"><i class="fas fa-pen"></i> Wageni</a></li>
+        <li><a href="#" onclick="onyeshaPage('contact'); return false;" title="Mawasiliano"><i class="fas fa-envelope"></i> Mawasiliano</a></li>
+        <li><a href="#" onclick="onyeshaPage('calendar'); return false;" title="Kalenda"><i class="fas fa-calendar-alt"></i> Kalenda</a></li>
+        <li><a href="#" onclick="onyeshaPage('announcements'); return false;" title="Matangazo"><i class="fas fa-bullhorn"></i> Matangazo</a></li>
+        <li><a href="#" onclick="onyeshaPage('budget'); return false;" title="Fedha"><i class="fas fa-money-bill-wave"></i> Fedha</a></li>
+        <li><a href="#" onclick="onyeshaPage('recipes'); return false;" title="Mapishi"><i class="fas fa-utensils"></i> Mapishi</a></li>
+        <li><a href="#" onclick="onyeshaPage('polls'); return false;" title="Kura"><i class="fas fa-poll"></i> Kura</a></li>
+        <li><a href="#" onclick="onyeshaPage('memories'); return false;" title="Kumbukumbu"><i class="fas fa-brain"></i> Kumbukumbu</a></li>
         <!-- VIPENGELE VIPYA 5 -->
-        <li><a href="#" onclick="onyeshaPage('contributions'); return false;">Michango</a></li>
-        <li><a href="#" onclick="onyeshaPage('chat'); return false;">Mazungumzo</a></li>
-        <li><a href="#" onclick="onyeshaPage('goals'); return false;">Malengo</a></li>
-        <li><a href="#" onclick="onyeshaPage('health'); return false;">Afya</a></li>
-        <li><a href="#" onclick="onyeshaPage('importantdates'); return false;">Siku Muhimu</a></li>
+        <li><a href="#" onclick="onyeshaPage('contributions'); return false;" title="Michango"><i class="fas fa-handshake"></i> Michango</a></li>
+        <li><a href="#" onclick="onyeshaPage('chat'); return false;" title="Mazungumzo"><i class="fas fa-comments"></i> Mazungumzo</a></li>
+        <li><a href="#" onclick="onyeshaPage('goals'); return false;" title="Malengo"><i class="fas fa-bullseye"></i> Malengo</a></li>
+        <li><a href="#" onclick="onyeshaPage('health'); return false;" title="Afya"><i class="fas fa-heart"></i> Afya</a></li>
+        <li><a href="#" onclick="onyeshaPage('importantdates'); return false;" title="Siku Muhimu"><i class="fas fa-star"></i> Siku</a></li>
     </ul>
-    <button class="dark-mode-toggle" onclick="badiliMuonekano()">Dark</button>
+    <button class="dark-mode-toggle" onclick="badiliMuonekano()" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
 </div>
 
 <!-- BIRTHDAY NOTIFICATION SECTION -->
@@ -58,39 +59,65 @@
     
     <!-- ==================== HOME PAGE ==================== -->
     <div id="home-page" class="page-content active-page">
-        <h1>Familia Yetu Pendwa na Iliyobarikiwa</h1>
-        <p class="subtitle">Watoto wema na wenye adabu mbele ya Mungu</p>
-        
-        <div class="welcome-card">
-            <p>Karibu kwenye mfumo wa kumbukumbu za familia yetu. Hapa unaweza kupata taarifa zote kuhusu wanafamilia, historia, picha, matukio na mawasiliano.</p>
+        <!-- HERO SECTION -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">👨‍👩‍👧‍👦 FAMILIA YA MZEE IDD SAMIHU</h1>
+                <p class="hero-subtitle">Tumaini, Upendo, na Umoja - Familia Yenye Duara</p>
+                <p class="hero-description">Karibu kwenye nyumba yenye waridi - mahali ambapo kila mtu anajienda karibu na ahera. Tunashirikiana ndoto, kumbukumbu, na sifa za Mungu.</p>
+                <button class="cta-button" onclick="onyeshaPage('profiles')">👥 Jua Wanafamilia Wetu</button>
+            </div>
+            <div class="hero-overlay"></div>
         </div>
 
-        <!-- Weather Widget -->
-        <div class="weather-widget">
-            <h3>Hali ya Hewa Kwa Wanafamilia</h3>
-            <div id="weatherWidget" class="weather-grid"></div>
-        </div>
-
-        <hr class="divider" />
-
+        <!-- QUICK STATS -->
         <div class="stats-container">
             <div class="stat-box">
                 <div class="stat-number" id="familiaCount">0</div>
-                <div class="stat-label">Wanafamilia</div>
+                <div class="stat-label">👨‍👩‍👧‍👦 Wanafamilia</div>
             </div>
             <div class="stat-box">
                 <div class="stat-number" id="pichaCount">0</div>
-                <div class="stat-label">Picha Zilizopakiwa</div>
+                <div class="stat-label">📸 Picha</div>
             </div>
             <div class="stat-box">
                 <div class="stat-number" id="ujumbeCount">0</div>
-                <div class="stat-label">Ujumbe wa Wageni</div>
+                <div class="stat-label">💬 Ujumbe</div>
             </div>
             <div class="stat-box">
                 <div class="stat-number" id="matukioCount">0</div>
-                <div class="stat-label">Matukio Yajayo</div>
+                <div class="stat-label">📅 Matukio</div>
             </div>
         </div>
+
+        <!-- HIGHLIGHTED VALUES -->
+        <div class="values-section">
+            <h2>💚 Thamani za Familia Yetu</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Upendo</h3>
+                    <p>Tumaini mbegu ya upendo ambapo kila mtu ana thamani</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🙏</div>
+                    <h3>Imani</h3>
+                    <p>Imani yenye nguvu inayotuongoza kila siku</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Umoja</h3>
+                    <p>Tunakataa pamoja, tunakamatia pamoja</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌟</div>
+                    <h3>Mafanikio</h3>
+                    <p>Kusherehekea kila hatua ya maendeleo</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider" />
 
         <div class="main-content-layout">
             <div class="family-grid">
@@ -739,14 +766,45 @@
 <!-- FOOTER -->
 <div class="footer">
     <div class="footer-content">
-        <div class="footer-info">
-            <p>&copy; 2026 Imeandaliwa na Hussein Idd Samihu</p>
-            <p>Familia ya Mzee Idd Samihu - Lindi, Tanzania</p>
+        <div class="footer-section">
+            <h3>👨‍👩‍👧‍👦 Familia ya Mzee Idd</h3>
+            <p>Mahali pa kumbukumbu, upendo na umoja wa familia.</p>
+            <p class="footer-location">📍 Lindi, Tanzania</p>
         </div>
-        <div class="footer-links">
-            <a href="#" onclick="onyeshaPage('home'); return false;">Nyumbani</a> |
-            <a href="#" onclick="onyeshaPage('profiles'); return false;">Wasifu</a> |
-            <a href="#" onclick="onyeshaPage('contact'); return false;">Mawasiliano</a>
+        
+        <div class="footer-section">
+            <h3>🔗 Mabadilisho ya Haraka</h3>
+            <ul class="footer-links">
+                <li><a href="#" onclick="onyeshaPage('home'); return false;">🏠 Nyumbani</a></li>
+                <li><a href="#" onclick="onyeshaPage('profiles'); return false;">👤 Wasifu</a></li>
+                <li><a href="#" onclick="onyeshaPage('gallery'); return false;">📸 Picha</a></li>
+                <li><a href="#" onclick="onyeshaPage('contact'); return false;">📧 Mawasiliano</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h3>📞 Wasiliana Nasi</h3>
+            <p>Email: <a href="mailto:family@idd.com">family@idd.com</a></p>
+            <p>Tel: <a href="tel:+255">+255 ...</a></p>
+            <div class="social-links">
+                <a href="https://www.facebook.com" target="_blank" title="Facebook">f</a>
+                <a href="https://www.whatsapp.com" target="_blank" title="WhatsApp">W</a>
+                <a href="https://www.twitter.com" target="_blank" title="Twitter">𝕏</a>
+                <a href="https://www.instagram.com" target="_blank" title="Instagram">📷</a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h3>ℹ️ Habari</h3>
+            <p>Ukurasa huu umatengenezwa kwa upendo kwa familia yetu.</p>
+            <p class="footer-copyright">&copy; 2026 Familia ya Mzee Idd Samihu</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>Tengenezwa na Hussein Idd Samihu | Hifadhiwa na Upendo na Imani</p>
+    </div>
+</div>
         </div>
     </div>
 </div>

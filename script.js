@@ -2053,6 +2053,87 @@ function ongezaButtonsZaZiadaAdmin() {
 }
 
 // ==========================================================================
+// 19.5 NEW FEATURES: WELCOME MODAL & ENHANCED SHARING
+// ==========================================================================
+
+// WELCOME MODAL - Onyesha wageni karatasi ya kuwajua familia
+function onyeshaWelcomeModal() {
+    if(localStorage.getItem('welcomeShown')) return;
+    
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7); display: flex; align-items: center;
+        justify-content: center; z-index: 2000; animation: fadeIn 0.3s ease;
+    `;
+    
+    modal.innerHTML = `
+        <div style="background: linear-gradient(135deg, #1a472a, #0d2818); border-radius: 20px;
+            padding: 40px; max-width: 500px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            border: 2px solid #2ecc71;">
+            <h2 style="color: #2ecc71; margin-top: 0;">👨‍👩‍👧‍👦 Karibu!</h2>
+            <p style="color: #e0e0e0; font-size: 1.1rem; line-height: 1.6;">
+                Karibu kwenye Familia ya Mzee Idd Samihu - mahali pa kumbukumbu, upendo, na umoja.
+            </p>
+            <p style="color: #aaa;">Jelajahi wasifu wa familia, picha, na matukio yanayokuja.</p>
+            <button onclick="this.closest('div').parentElement.remove(); localStorage.setItem('welcomeShown', '1');"
+                style="background: #2ecc71; color: #0d2818; padding: 12px 30px; border: none;
+                border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 1rem;
+                transition: all 0.3s; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);">
+                Anza Kubrowser
+            </button>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+// ENHANCED SHARING - Imbuwa zaidi ya social media
+function shirikiWebsite() {
+    const message = "Karibu kusherehekea Familia ya Mzee Idd Samihu! Jina: Mzee Idd Samihu, Eneo: Lindi, Tanzania.";
+    const shareOptions = `
+        📱 Badilishana:
+        
+        1️⃣ WhatsApp: https://wa.me/?text=${encodeURIComponent(message)}
+        2️⃣ Facebook: Shiriki link
+        3️⃣ Twitter/X: Andika kuhusu familia
+        4️⃣ Email: family@idd.com
+        
+        Asante kwa kusherehekea!
+    `;
+    
+    alert(shareOptions);
+    
+    // Copy link to clipboard
+    const link = window.location.href;
+    navigator.clipboard.writeText(link).then(() => {
+        onyeshaArifa("Link imebadilishwa kwa clipboard!", "success");
+    });
+}
+
+// IMPROVED SHARE BUTTON
+function improveShareButtons() {
+    const shareBtn = document.querySelector('.share-btn');
+    if(shareBtn) {
+        shareBtn.style.cssText += `
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+            padding: 14px 28px !important;
+            font-size: 1.05rem !important;
+            border-radius: 30px !important;
+            box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4) !important;
+            transition: all 0.3s ease !important;
+        `;
+        shareBtn.addEventListener('mouseover', function() {
+            this.style.transform = 'translateY(-3px)';
+            this.style.boxShadow = '0 8px 30px rgba(46, 204, 113, 0.6)';
+        });
+        shareBtn.addEventListener('mouseout', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 5px 20px rgba(46, 204, 113, 0.4)';
+        });
+    }
+}
+
+// ==========================================================================
 // 20. INITIALIZE - KUANZISHA KILA KITU
 // ==========================================================================
 window.onload = function() {
@@ -2070,6 +2151,9 @@ window.onload = function() {
     if (localStorage.getItem("rangiWebsite") === "giza") {
         document.body.classList.add("dark-mode");
     }
+    
+    // NEW: Show welcome modal on first visit
+    setTimeout(() => { onyeshaWelcomeModal(); }, 500);
     
     kaguaBirthdays();
     onyeshaUjumbe();
@@ -2089,6 +2173,7 @@ window.onload = function() {
     onyeshaAfya();
     onyeshaSikuMuhimu();
     checkUpcomingReminders();
+    improveShareButtons();
     
     // Angalia nafasi ya localStorage
     const nafasi = angaliaNafasiLocalStorage();
