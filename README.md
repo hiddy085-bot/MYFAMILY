@@ -1,4 +1,4 @@
-# Family Information Management System 👨‍👩‍👧‍👦
+# Family Information Management System
 
 ##  Project Description
 This repository is a personal family project designed to organize, store, and manage important family-related information in a structured and accessible way. The project focuses on keeping records of family members, their details, and other relevant information in a simple digital format that can be easily updated and maintained over time.
